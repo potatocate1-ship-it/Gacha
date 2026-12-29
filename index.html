@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gacha Studio — بانرات وبروفايلات حفظ كاملة</title>
+<style>
+  :root {
+    --bg: #0b0e17;
+    --bg-elev: #121726;
+    --bg-card: #171e31;
+    --bg-card-hover: #1e2740;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #6366f1;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --font: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+
+    --r1: #94a3b8;
+    --r2: #34d399;
+    --r3: #38bdf8;
+    --r4: #a855f7;
+    --r5: #fbbf24;
+    --r6: #f43f5e;
+    --r7: #22d3ee;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font);
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 90%, rgba(236, 72, 153, 0.12), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+
+  .app { max-width: 1200px; margin: 0 auto; padding: 14px 16px 48px; }
+
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; background: rgba(18, 23, 38, 0.85); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, #6366f1, #ec4899, #fbbf24);
+    display: grid; place-items: center; font-size: 20px;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.45); flex-shrink: 0;
+  }
+  .brand h1 { font-size: 1.1rem; font-weight: 800; }
+  .brand p { font-size: 0.75rem; color: var(--text-muted); }
+  .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  .selector-bars {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+  }
+  @media (max-width: 820px) { .selector-bars { grid-template-columns: 1fr; } }
+
+  .sel-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 10px 12px;
+  }
+  .sel-bar.profile-theme { border-color: rgba(16, 185, 129, 0.38); }
+  .sel-bar.banner-theme { border-color: rgba(99, 102, 241, 0.42); }
+  .sel-bar-head {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.76rem; color: var(--text-muted); margin-bottom: 2px;
+  }
+  .sel-bar-head strong { font-size: 0.82rem; color: var(--text); }
+
+  .select, .input {
+    width: 100%; background: var(--bg-card); border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm); padding: 8px 11px; font-size: 0.88rem; outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .select:focus, .input:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 600;
+    background: var(--bg-card); border: 1px solid var(--border-strong);
+    transition: transform 0.1s, background 0.15s, border-color 0.15s; white-space: nowrap;
+  }
+  .btn:hover { background: var(--bg-card-hover); border-color: rgba(255,255,255,0.28); }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6); border-color: transparent; color: #fff;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+  }
+  .btn-primary:hover { filter: brightness(1.08); background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+  .btn-gold {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24); border-color: transparent; color: #1e1400;
+    font-weight: 800; box-shadow: 0 4px 20px rgba(251, 191, 36, 0.35);
+  }
+  .btn-gold:hover { filter: brightness(1.06); }
+  .btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+  .btn-danger:hover { background: rgba(239,68,68,0.25); }
+  .btn-success { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
+  .btn-success:hover { background: rgba(16,185,129,0.26); }
+  .btn-sm { padding: 5px 9px; font-size: 0.77rem; border-radius: 8px; }
+
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 12px;
+    font-size: 0.86rem; font-weight: 600; color: var(--text-muted);
+    background: var(--bg-elev); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s;
+  }
+  .tab:hover { color: var(--text); background: var(--bg-card); }
+  .tab.active {
+    color: #fff; background: linear-gradient(135deg, rgba(99,102,241,0.32), rgba(139,92,246,0.25));
+    border-color: rgba(129,140,248,0.65); box-shadow: 0 4px 14px rgba(99,102,241,0.2);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .card-title {
+    font-size: 0.96rem; font-weight: 700; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .muted { color: var(--text-muted); font-size: 0.82rem; }
+
+  .wheel-layout {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start;
+  }
+  @media (max-width: 860px) { .wheel-layout { grid-template-columns: 1fr; } }
+
+  .wheel-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .wheel-container {
+    position: relative; width: min(100%, 390px); aspect-ratio: 1 / 1; display: grid; place-items: center;
+  }
+  .wheel-ring {
+    position: absolute; inset: -8px; border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(99,102,241,0.5), rgba(236,72,153,0.45), rgba(251,191,36,0.5), rgba(34,211,238,0.45), rgba(99,102,241,0.5));
+    filter: blur(12px); opacity: 0.55; pointer-events: none;
+  }
+  #wheelCanvas { width: 100%; height: 100%; display: block; position: relative; z-index: 2; }
+  .wheel-pointer {
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%); z-index: 4;
+    width: 0; height: 0;
+    border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 28px solid #fbbf24;
+    filter: drop-shadow(0 4px 10px rgba(251,191,36,0.7));
+  }
+  .wheel-center-btn {
+    position: absolute; z-index: 5; width: 70px; height: 70px; border-radius: 50%;
+    background: linear-gradient(145deg, #1e293b, #0f172a); border: 3px solid #fbbf24;
+    box-shadow: 0 0 24px rgba(251,191,36,0.4), inset 0 2px 6px rgba(255,255,255,0.18);
+    font-weight: 800; font-size: 0.85rem; color: #fde68a;
+  }
+  .wheel-center-btn:disabled { opacity: 0.65; cursor: wait; }
+
+  .pull-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+  .pull-controls .btn { min-width: 145px; padding: 11px 18px; font-size: 0.94rem; }
+
+  .toggle-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 0.82rem; color: var(--text-muted); }
+  .switch-label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+  .switch-label input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+  .auto-box {
+    width: 100%; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 12px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: end;
+  }
+
+  .rarity-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .rarity-pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 99px;
+    font-size: 0.78rem; font-weight: 700; background: var(--bg-card);
+    border: 1px solid var(--border-strong); color: var(--text-muted);
+  }
+  .rarity-pill.on {
+    background: rgba(99,102,241,0.22); border-color: var(--pill-color, var(--accent)); color: var(--text);
+  }
+
+  .pity-list { display: flex; flex-direction: column; gap: 10px; }
+  .pity-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
+  .pity-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 0.84rem; }
+  .pity-bar-bg { position: relative; height: 10px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+  .pity-bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+  .pity-soft-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; opacity: 0.85; }
+  .pity-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 0.76rem; color: var(--text-muted); align-items: center; }
+  .pity-edit-input {
+    width: 64px; background: rgba(11,14,23,0.75); border: 1px solid var(--border-strong);
+    border-radius: 7px; padding: 2px 6px; font-size: 0.78rem; font-weight: 700; text-align: center; color: #fff;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px;
+    font-size: 0.72rem; font-weight: 700; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12); white-space: nowrap;
+  }
+  .badge-soft { background: rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.5); color: #fcd34d; }
+  .badge-hard { background: rgba(239,68,68,0.22); border-color: rgba(239,68,68,0.55); color: #fca5a5; }
+  .badge-feat { background: rgba(236,72,153,0.22); border-color: rgba(236,72,153,0.55); color: #f9a8d4; }
+  .badge-ok { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .stat-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; text-align: center; }
+  .stat-box .val { font-size: 1.2rem; font-weight: 800; }
+  .stat-box .lbl { font-size: 0.74rem; color: var(--text-muted); }
+
+  .rarity-config-list { display: flex; flex-direction: column; gap: 10px; }
+  .rarity-row {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 12px; display: grid; grid-template-columns: 88px repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end;
+  }
+  .rarity-row.disabled { opacity: 0.45; }
+  @media (max-width: 780px) {
+    .rarity-row { grid-template-columns: 1fr 1fr; }
+    .rarity-row .rarity-head { grid-column: 1 / -1; }
+  }
+  .field-label { display: block; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; }
+  .rarity-head { display: flex; align-items: center; gap: 7px; padding-bottom: 6px; }
+  .star-tag { font-weight: 800; font-size: 0.9rem; }
+
+  .sum-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; border-radius: var(--radius-sm); margin-bottom: 12px;
+    background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35); font-size: 0.85rem;
+  }
+  .sum-banner.warn { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.45); }
+
+  .add-item-form {
+    display: grid; grid-template-columns: 70px 1.6fr 110px 90px auto auto; gap: 8px; align-items: end;
+    margin-bottom: 14px; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px;
+  }
+  @media (max-width: 820px) { .add-item-form { grid-template-columns: 1fr 1fr; } }
+
+  .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+  .item-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden;
+  }
+  .item-card::before {
+    content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 4px; background: var(--item-color, #94a3b8);
+  }
+  .item-card-top { display: flex; align-items: center; gap: 8px; }
+  .item-emoji {
+    font-size: 1.45rem; width: 36px; height: 36px; display: grid; place-items: center;
+    background: rgba(255,255,255,0.06); border-radius: 10px; flex-shrink: 0;
+  }
+  .item-name { font-weight: 700; font-size: 0.88rem; word-break: break-word; }
+  .item-actions { display: flex; gap: 6px; margin-top: 2px; }
+
+  .feat-box {
+    margin-top: 14px; background: var(--bg-card); border: 1px solid rgba(236,72,153,0.35);
+    border-radius: var(--radius-sm); padding: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; align-items: end;
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 500px; }
+  th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-muted); font-weight: 600; font-size: 0.78rem; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(5,8,16,0.82); backdrop-filter: blur(6px);
+    display: none; place-items: center; z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: grid; }
+  .modal {
+    width: min(100%, 620px); max-height: 90vh; overflow-y: auto; background: var(--bg-elev);
+    border: 1px solid var(--border-strong); border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
+  }
+  .modal h2 { font-size: 1.08rem; margin-bottom: 6px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+  .reveal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; margin-top: 12px; }
+  .reveal-card {
+    background: var(--bg-card); border: 2px solid var(--item-color, #94a3b8); border-radius: 14px;
+    padding: 12px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    animation: popIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  }
+  .reveal-card.high-tier { box-shadow: 0 0 22px var(--item-color); }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.75); } to { opacity: 1; transform: scale(1); } }
+  .reveal-emoji { font-size: 1.9rem; }
+  .reveal-name { font-size: 0.84rem; font-weight: 700; }
+  .reveal-stars { font-size: 0.72rem; }
+
+  .toast-wrap { position: fixed; bottom: 18px; left: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; max-width: min(360px, calc(100vw - 36px)); }
+  .toast { background: #1e293b; color: #fff; border: 1px solid var(--border-strong); border-radius: 12px; padding: 10px 14px; font-size: 0.84rem; box-shadow: var(--shadow); }
+  .toast.ok { border-color: rgba(16,185,129,0.6); }
+  .toast.err { border-color: rgba(239,68,68,0.6); }
+
+  #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 150; }
+
+  /* Private Auth Gate */
+  .auth-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: radial-gradient(ellipse 70% 50% at 50% 10%, rgba(99,102,241,0.28), transparent 60%), #0b0e17;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .auth-overlay.hidden { display: none; }
+  .auth-card {
+    width: min(100%, 400px); background: rgba(18,23,38,0.96); border: 1px solid var(--border-strong);
+    border-radius: 20px; padding: 24px 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); text-align: center;
+  }
+  .auth-form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; text-align: right; }
+  .cloud-pill {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem;
+    padding: 4px 10px; border-radius: 99px; background: rgba(16,185,129,0.14);
+    border: 1px solid rgba(16,185,129,0.4); color: #6ee7b7;
+  }
+  .cloud-pill.local { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.4); color: #fcd34d; }
+  .cloud-pill.syncing { background: rgba(99,102,241,0.18); border-color: rgba(99,102,241,0.45); color: #c7d2fe; }
+
+  .c1 { color: var(--r1); } .c2 { color: var(--r2); } .c3 { color: var(--r3); }
+  .c4 { color: var(--r4); } .c5 { color: var(--r5); } .c6 { color: var(--r6); }
+  .c7 { background: linear-gradient(90deg, #22d3ee, #e879f9, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .bg7 { background: linear-gradient(90deg, #22d3ee, #e879f9, #fbbf24) !important; }
+  .empty-state { text-align: center; padding: 24px 14px; color: var(--text-muted); font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Private Auth Gate (Activates automatically when Firebase keys are pasted) -->
+<div class="auth-overlay hidden" id="authOverlay">
+  <div class="auth-card">
+    <div class="brand-logo" style="margin:0 auto;width:52px;height:52px;font-size:25px;">🔒</div>
+    <h2 style="margin-top:10px;">Gacha Studio الخاص بيك</h2>
+    <p class="muted">سجّل دخولك للوصول لبروفايلات الحفظ والبانرات بتاعتك.</p>
+    <form class="auth-form" id="authForm">
+      <div>
+        <label class="field-label" for="authEmail">البريد الإلكتروني</label>
+        <input class="input" id="authEmail" type="email" placeholder="you@gmail.com" required>
+      </div>
+      <div>
+        <label class="field-label" for="authPass">كلمة المرور</label>
+        <input class="input" id="authPass" type="password" placeholder="••••••••" minlength="6" required>
+      </div>
+      <div id="authErr" style="color:#fca5a5;font-size:0.8rem;min-height:18px;"></div>
+      <button type="submit" class="btn btn-primary">🔐 تسجيل الدخول</button>
+      <button type="button" class="btn" id="btnAuthSignup">✨ إنشاء حساب جديد</button>
+    </form>
+  </div>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🎡</div>
+      <div>
+        <h1>Gacha Studio</h1>
+        <p>ملفات حفظ (Profiles) مستقلة لكل بانرات الجاتشا</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="cloud-pill local" id="cloudBadge">💾 حفظ محلي</span>
+      <button class="btn btn-sm" id="btnLogout" style="display:none;">🚪 خروج</button>
+      <button class="btn btn-sm" id="btnMute">🔊 الصوت</button>
+      <button class="btn btn-sm btn-success" id="btnExport">⬇️ تصدير JSON</button>
+      <button class="btn btn-sm" id="btnImport">⬆️ استيراد</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none">
+    </div>
+  </header>
+
+  <!-- Separate Profile (Save File) & Banner (Gacha Wheel) selectors -->
+  <section class="selector-bars">
+    <div class="sel-bar profile-theme">
+      <div class="sel-bar-head">
+        <strong>👤 البروفايل (ملف الحفظ والإنجاز)</strong>
+        <span>يحفظ سحباتك عبر كل البانرات</span>
+      </div>
+      <select class="select" id="profileSelect" style="flex:1;min-width:150px;"></select>
+      <button class="btn btn-success btn-sm" id="btnNewProfile">➕</button>
+      <button class="btn btn-sm" id="btnRenameProfile">✏️</button>
+      <button class="btn btn-danger btn-sm" id="btnDelProfile">🗑️</button>
+    </div>
+
+    <div class="sel-bar banner-theme">
+      <div class="sel-bar-head">
+        <strong>🎡 البانر (عجلة الجاتشا الحالية)</strong>
+        <span>له نسب وندرات وأشياء خاصة</span>
+      </div>
+      <select class="select" id="bannerSelect" style="flex:1;min-width:150px;"></select>
+      <button class="btn btn-primary btn-sm" id="btnNewBanner">➕</button>
+      <button class="btn btn-sm" id="btnRenameBanner">✏️</button>
+      <button class="btn btn-sm" id="btnDupBanner">📋</button>
+      <button class="btn btn-danger btn-sm" id="btnDelBanner">🗑️</button>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="wheel">🎡 العجلة والسحب</button>
+    <button class="tab" data-tab="rates">🎯 النسب والـ Pity (1★-7★)</button>
+    <button class="tab" data-tab="inventory">🎒 المخزون (Inventory)</button>
+    <button class="tab" data-tab="items">🎁 أشياء البانر</button>
+    <button class="tab" data-tab="history">📊 سجل البروفايل</button>
+  </nav>
+
+  <!-- TAB 1: WHEEL -->
+  <main id="tab-wheel" class="panel active">
+    <div class="wheel-layout">
+      <div class="card wheel-stage">
+        <div class="wheel-container">
+          <div class="wheel-ring"></div>
+          <div class="wheel-pointer"></div>
+          <canvas id="wheelCanvas" width="520" height="520"></canvas>
+          <button class="wheel-center-btn" id="btnCenterSpin">اسحب!</button>
+        </div>
+
+        <div class="pull-controls">
+          <button class="btn btn-primary" id="btnPull1">🎲 Summon (1x)</button>
+          <button class="btn btn-gold" id="btnPull10">✨ Summon (10x)</button>
+        </div>
+
+        <div class="auto-box">
+          <div style="flex:1;min-width:160px;">
+            <label class="field-label">Auto-Summon (اسحب لحد ما توصل للهدف)</label>
+            <select class="select" id="autoTargetSelect"></select>
+          </div>
+          <div style="width:90px;">
+            <label class="field-label">الحد الأقصى</label>
+            <input class="input" id="autoMaxPulls" type="number" min="1" max="5000" value="500">
+          </div>
+          <button class="btn btn-success" id="btnAutoSummon">🎯 اسحب للهدف</button>
+        </div>
+
+        <div class="toggle-row">
+          <label class="switch-label"><input type="checkbox" id="chkFastMode"> تخطي الدوران (Fast Mode)</label>
+          <label class="switch-label"><input type="checkbox" id="chkWheelShowItems" checked> إظهار الأشياء على العجلة</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>تقدم البروفايل في البانر الحالي</span>
+          <button class="btn btn-danger btn-sm" id="btnResetPity">↺ تصفير العداد</button>
+        </div>
+        <div class="stat-grid" id="quickStats"></div>
+        <div style="margin-bottom:5px;font-size:0.76rem;color:var(--text-muted);">اضغط لتفعيل أو إزالة أي ندرة من هذا البانر فورًا:</div>
+        <div class="rarity-pills" id="quickRarityPills"></div>
+        <div class="pity-list" id="livePityList"></div>
+        <div id="featStatusWrap" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TAB 2: RATES & PITY -->
+  <section id="tab-rates" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>إعدادات البانر الحالي (1★ إلى 7★)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <label class="switch-label" style="background:var(--bg-card);padding:5px 10px;border-radius:8px;border:1px solid var(--border-strong);font-size:0.76rem;color:var(--text);">
+            <input type="checkbox" id="chkAutoPity" checked> ضبط Pity تلقائيًا مع النسبة
+          </label>
+          <button class="btn btn-sm" id="btnRecalcPity">🧮 إعادة حساب</button>
+          <button class="btn btn-sm" id="btnNormalize">⚖️ ضبط 100%</button>
+          <button class="btn btn-sm" id="btnPresetGenshin">قالب Genshin</button>
+          <button class="btn btn-sm" id="btnPreset7Star">قالب 7 نجوم</button>
+        </div>
+      </div>
+      <div class="sum-banner" id="rateSumBanner"></div>
+      <div class="rarity-config-list" id="rarityConfigList"></div>
+      <div class="feat-box" id="featuredConfigBox"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: INVENTORY -->
+  <section id="tab-inventory" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>🎒 مخزون البروفايل (كل إنجازات البروفايل عبر البانرات)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <select class="select" id="invScope" style="width:auto;min-width:140px;">
+            <option value="all">كل البانرات</option>
+            <option value="current">البانر الحالي فقط</option>
+          </select>
+          <button class="btn btn-danger btn-sm" id="btnClearInventory">🗑️ تفريغ</button>
+        </div>
+      </div>
+      <div class="stat-grid" id="invStatsGrid"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <input class="input" id="invSearch" placeholder="🔍 ابحث في المخزون..." style="max-width:230px;">
+        <select class="select" id="invFilterRarity" style="max-width:155px;"><option value="all">كل الندرات</option></select>
+        <select class="select" id="invSort" style="max-width:165px;">
+          <option value="rarity">الأعلى ندرة</option>
+          <option value="count">الأكثر تكرارًا</option>
+          <option value="recent">الأحدث</option>
+        </select>
+      </div>
+      <div class="items-grid" id="invGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ITEMS -->
+  <section id="tab-items" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>أشياء وجوائز البانر الحالي</span>
+        <span class="muted" id="itemCountBadge"></span>
+      </div>
+      <form class="add-item-form" id="addItemForm">
+        <div>
+          <label class="field-label" for="itemEmoji">أيقونة</label>
+          <input class="input" id="itemEmoji" type="text" maxlength="4" value="💎" style="text-align:center;">
+        </div>
+        <div>
+          <label class="field-label" for="itemName">اسم الشيء</label>
+          <input class="input" id="itemName" type="text" placeholder="مثال: سيف التنين" required>
+        </div>
+        <div>
+          <label class="field-label" for="itemRarity">الندرة</label>
+          <select class="select" id="itemRarity"></select>
+        </div>
+        <div>
+          <label class="field-label" for="itemWeight">الوزن</label>
+          <input class="input" id="itemWeight" type="number" min="0.1" step="0.1" value="1">
+        </div>
+        <div>
+          <label class="switch-label" style="padding-bottom:8px;"><input type="checkbox" id="itemFeatured"> مميز</label>
+        </div>
+        <div><button type="submit" class="btn btn-primary">➕ إضافة</button></div>
+      </form>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <input class="input" id="itemSearch" placeholder="🔍 ابحث في أشياء البانر..." style="max-width:250px;">
+        <select class="select" id="itemFilterRarity" style="max-width:160px;"><option value="all">كل الندرات</option></select>
+      </div>
+      <div class="items-grid" id="itemsGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: HISTORY -->
+  <section id="tab-history" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>سجل وإحصائيات البروفايل في البانر الحالي</span>
+        <button class="btn btn-danger btn-sm" id="btnClearHistory">🗑️ مسح السجل</button>
+      </div>
+      <div class="stat-grid" id="historyStatsGrid"></div>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead><tr><th>الندرة</th><th>العدد الفعلي</th><th>النسبة الفعلية</th><th>النسبة الأساسية</th></tr></thead>
+          <tbody id="rarityStatsBody"></tbody>
+        </table>
+      </div>
+      <div class="card-title">
+        <span>آخر السحبات</span>
+        <select class="select" id="historyFilterRarity" style="max-width:160px;"><option value="all">كل الندرات</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>العنصر</th><th>الندرة</th><th>حالة الـ Pity</th><th>الوقت</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Reveal Modal -->
+<div class="modal-backdrop" id="revealModal">
+  <div class="modal">
+    <h2 id="revealTitle">نتيجة السحب!</h2>
+    <p class="muted" id="revealSub"></p>
+    <div class="reveal-grid" id="revealGrid"></div>
+    <div class="modal-actions">
+      <button class="btn" id="btnRevealClose">إغلاق</button>
+      <button class="btn btn-primary" id="btnRevealAgain1">🎲 Summon (1x)</button>
+      <button class="btn btn-gold" id="btnRevealAgain10">✨ Summon (10x)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dialog Modal -->
+<div class="modal-backdrop" id="dialogModal">
+  <div class="modal" style="max-width:440px;">
+    <h2 id="dialogTitle">تأكيد</h2>
+    <p class="muted" id="dialogDesc" style="margin-bottom:10px;"></p>
+    <div id="dialogBody"></div>
+    <div class="modal-actions">
+      <button class="btn" id="btnDialogCancel">إلغاء</button>
+      <button class="btn btn-primary" id="btnDialogOk">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'gacha_studio_v2';
+  const RARITY_COLORS = {
+    1: '#94a3b8', 2: '#34d399', 3: '#38bdf8', 4: '#a855f7',
+    5: '#fbbf24', 6: '#f43f5e', 7: '#22d3ee'
+  };
+
+  function uid() { return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8); }
+  function escapeHtml(s) {
+    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function makeRarityDefaults(overrides = {}) {
+    const base = {
+      1: { enabled: false, rate: 0, hardPity: 0, softPity: 0, softStep: 0, startPity: 0 },
+      2: { enabled: false, rate: 0, hardPity: 0, softPity: 0, softStep: 0, startPity: 0 },
+      3: { enabled: true,  rate: 85.0, hardPity: 0, softPity: 0, softStep: 0, startPity: 0 },
+      4: { enabled: true,  rate: 12.0, hardPity: 10, softPity: 8, softStep: 25, startPity: 0 },
+      5: { enabled: true,  rate: 2.0,  hardPity: 75, softPity: 60, softStep: 6, startPity: 0 },
+      6: { enabled: true,  rate: 0.8,  hardPity: 90, softPity: 75, softStep: 6, startPity: 0 },
+      7: { enabled: true,  rate: 0.2,  hardPity: 120, softPity: 100, softStep: 5, startPity: 0 }
+    };
+    for (const k of Object.keys(overrides)) base[k] = { ...base[k], ...overrides[k] };
+    return base;
+  }
+
+  function createDefaultBanner(name = 'بانر الأساطير (1★-7★)') {
+    return {
+      id: uid(),
+      name,
+      rarities: makeRarityDefaults(),
+      featured: { enabled: true, targetRarity: 5, chance: 50 },
+      items: [
+        { id: uid(), name: 'جرعة طاقة', emoji: '🧪', rarity: 3, weight: 1, featured: false },
+        { id: uid(), name: 'سيف حديدي', emoji: '🗡️', rarity: 3, weight: 1, featured: false },
+        { id: uid(), name: 'درع خشبي', emoji: '🛡️', rarity: 3, weight: 1, featured: false },
+        { id: uid(), name: 'خاتم الفضة', emoji: '💍', rarity: 4, weight: 1, featured: false },
+        { id: uid(), name: 'قوس الرياح', emoji: '🏹', rarity: 4, weight: 1, featured: true },
+        { id: uid(), name: 'بطل الشمس', emoji: '☀️', rarity: 5, weight: 1, featured: true },
+        { id: uid(), name: 'فارس القمر', emoji: '🌙', rarity: 5, weight: 1, featured: false },
+        { id: uid(), name: 'تنين اللهب', emoji: '🐉', rarity: 6, weight: 1, featured: true },
+        { id: uid(), name: 'حارس المجرة', emoji: '🌌', rarity: 7, weight: 1, featured: true }
+      ]
+    };
+  }
+
+  function createDefaultProfile(name = 'حسابي الأساسي') {
+    return {
+      id: uid(),
+      name,
+      bannerProgress: {} // keyed by banner.id -> { pityCounters, totalPulls, guaranteed, inventory, history }
+    };
+  }
+
+  function createInitialState() {
+    const b1 = createDefaultBanner('بانر الأساطير (1★-7★)');
+    const b2 = {
+      id: uid(),
+      name: 'بانر الأسلحة (4★-5★)',
+      rarities: makeRarityDefaults({
+        1: { enabled: false, rate: 0 }, 2: { enabled: false, rate: 0 },
+        3: { enabled: true, rate: 89, hardPity: 0, softPity: 0, softStep: 0 },
+        4: { enabled: true, rate: 9.5, hardPity: 10, softPity: 8, softStep: 30 },
+        5: { enabled: true, rate: 1.5, hardPity: 65, softPity: 50, softStep: 7 },
+        6: { enabled: false, rate: 0 }, 7: { enabled: false, rate: 0 }
+      }),
+      featured: { enabled: true, targetRarity: 5, chance: 50 },
+      items: [
+        { id: uid(), name: 'خنجر نحاسي', emoji: '🔪', rarity: 3, weight: 1, featured: false },
+        { id: uid(), name: 'رمح الفولاذ', emoji: '🔱', rarity: 4, weight: 1, featured: false },
+        { id: uid(), name: 'نصل الرعد', emoji: '⚡', rarity: 5, weight: 1, featured: true },
+        { id: uid(), name: 'سيف الجليد', emoji: '❄️', rarity: 5, weight: 1, featured: false }
+      ]
+    };
+    const p1 = createDefaultProfile('حسابي الأساسي');
+    return {
+      version: 2,
+      activeProfileId: p1.id,
+      activeBannerId: b1.id,
+      muted: false,
+      fastMode: false,
+      wheelShowItems: true,
+      autoPity: true,
+      profiles: [p1],
+      banners: [b1, b2]
+    };
+  }
+
+  let state = loadState();
+  let wheelAngle = 0;
+  let isSpinning = false;
+  let audioCtx = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length && Array.isArray(parsed.banners) && parsed.banners.length) {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return createInitialState();
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch (e) { toast('تعذر الحفظ المحلي', 'err'); }
+  }
+
+  function getActiveProfile() {
+    let p = state.profiles.find(x => x.id === state.activeProfileId);
+    if (!p) { p = state.profiles[0]; state.activeProfileId = p.id; }
+    if (!p.bannerProgress) p.bannerProgress = {};
+    return p;
+  }
+
+  function getActiveBanner() {
+    let b = state.banners.find(x => x.id === state.activeBannerId);
+    if (!b) { b = state.banners[0]; state.activeBannerId = b.id; }
+    return b;
+  }
+
+  function getProgress(profile, banner) {
+    if (!profile.bannerProgress) profile.bannerProgress = {};
+    if (!profile.bannerProgress[banner.id]) {
+      const start = {};
+      [1,2,3,4,5,6,7].forEach(r => start[r] = Number(banner.rarities[r]?.startPity) || 0);
+      profile.bannerProgress[banner.id] = {
+        pityCounters: start,
+        totalPulls: 0,
+        guaranteed: false,
+        inventory: {},
+        history: []
+      };
+    }
+    const pr = profile.bannerProgress[banner.id];
+    if (!pr.pityCounters) pr.pityCounters = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0 };
+    if (!pr.inventory) pr.inventory = {};
+    if (!pr.history) pr.history = [];
+    return pr;
+  }
+
+  function getProfileTotalPulls(profile) {
+    return Object.values(profile.bannerProgress || {}).reduce((s, pr) => s + (pr.totalPulls || 0), 0);
+  }
+
+  function calcAutoPity(rate) {
+    const r = Number(rate) || 0;
+    if (r <= 0 || r >= 40) return { hardPity: 0, softPity: 0, softStep: 0 };
+    const hardPity = Math.max(2, Math.min(300, Math.round(100 / r)));
+    const softPity = hardPity >= 6 ? Math.max(1, Math.round(hardPity * 0.78)) : 0;
+    const softStep = softPity > 0 ? Number(Math.min(100, Math.max(0.5, (100 - r) / Math.max(1, hardPity - softPity + 1))).toFixed(1)) : 0;
+    return { hardPity, softPity, softStep };
+  }
+
+  function toast(msg, type = 'ok') {
+    const wrap = document.getElementById('toastWrap');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2500);
+  }
+
+  function openDialog({ title, desc = '', bodyHtml = '', okText = 'تأكيد', okClass = 'btn-primary', onConfirm }) {
+    const modal = document.getElementById('dialogModal');
+    document.getElementById('dialogTitle').textContent = title;
+    document.getElementById('dialogDesc').textContent = desc;
+    document.getElementById('dialogBody').innerHTML = bodyHtml;
+    const okBtn = document.getElementById('btnDialogOk');
+    const cancelBtn = document.getElementById('btnDialogCancel');
+    okBtn.textContent = okText;
+    okBtn.className = `btn ${okClass}`;
+    modal.classList.add('open');
+    const cleanup = () => { modal.classList.remove('open'); okBtn.onclick = null; cancelBtn.onclick = null; };
+    cancelBtn.onclick = cleanup;
+    okBtn.onclick = () => { if (!onConfirm || onConfirm(modal) !== false) cleanup(); };
+  }
+
+  // Web Audio
+  function ensureAudio() {
+    if (state.muted) return null;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function playTick(freq = 640) {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(0.055, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+    osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.05);
+  }
+  function playRevealSound(maxR) {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const notes = maxR >= 7 ? [523,659,784,1046,1318] : maxR === 6 ? [440,554,659,880,1108] :
+                  maxR === 5 ? [440,554,659,880] : maxR === 4 ? [392,523,659] : [330,392];
+    notes.forEach((f, i) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime + i * 0.08;
+      osc.type = maxR >= 5 ? 'sine' : 'triangle'; osc.frequency.setValueAtTime(f, t);
+      gain.gain.setValueAtTime(0.085, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + 0.35);
+    });
+  }
+
+  // Confetti
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const cCtx = confettiCanvas.getContext('2d');
+  let confettiPieces = [], confettiRaf = null;
+  function resizeConfetti() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+  window.addEventListener('resize', resizeConfetti); resizeConfetti();
+  function launchConfetti(colorHex) {
+    const palette = [colorHex, '#fbbf24', '#fff', '#e879f9', '#22d3ee'];
+    for (let i = 0; i < 75; i++) {
+      confettiPieces.push({
+        x: window.innerWidth * 0.5 + (Math.random() - 0.5) * 180, y: window.innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 14, vy: Math.random() * -12 - 4,
+        size: Math.random() * 7 + 4, rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 12,
+        color: palette[Math.floor(Math.random() * palette.length)], life: 1
+      });
+    }
+    if (!confettiRaf) animateConfetti();
+  }
+  function animateConfetti() {
+    cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    confettiPieces = confettiPieces.filter(p => p.life > 0.02);
+    for (const p of confettiPieces) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.rot += p.vrot; p.life -= 0.013;
+      cCtx.save(); cCtx.globalAlpha = Math.max(0, p.life);
+      cCtx.translate(p.x, p.y); cCtx.rotate(p.rot * Math.PI / 180);
+      cCtx.fillStyle = p.color; cCtx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+      cCtx.restore();
+    }
+    if (confettiPieces.length) confettiRaf = requestAnimationFrame(animateConfetti);
+    else { confettiRaf = null; cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+  }
+
+  // Gacha Math
+  function getEffectiveRarityChance(banner, progress, r) {
+    const cfg = banner.rarities[r];
+    if (!cfg || !cfg.enabled) return { chance: 0, zone: 'off' };
+    const nextPull = (progress.pityCounters[r] || 0) + 1;
+    if (cfg.hardPity > 0 && nextPull >= cfg.hardPity) return { chance: 100, zone: 'hard' };
+    if (cfg.softPity > 0 && nextPull >= cfg.softPity) {
+      const steps = nextPull - cfg.softPity + 1;
+      return { chance: Math.min(100, Number(cfg.rate) + steps * Number(cfg.softStep || 0)), zone: 'soft' };
+    }
+    return { chance: Number(cfg.rate), zone: 'base' };
+  }
+
+  function weightedPick(list) {
+    const total = list.reduce((s, it) => s + Math.max(0.01, Number(it.weight) || 1), 0);
+    let r = Math.random() * total;
+    for (const it of list) { r -= Math.max(0.01, Number(it.weight) || 1); if (r <= 0) return it; }
+    return list[list.length - 1];
+  }
+
+  function rollSingle(profile, banner) {
+    const progress = getProgress(profile, banner);
+    const enabled = [7,6,5,4,3,2,1].filter(r => banner.rarities[r]?.enabled);
+    if (!enabled.length) return null;
+
+    let hitRarity = null, pityReason = 'عادي';
+    for (const r of enabled) {
+      const cfg = banner.rarities[r];
+      if (cfg.hardPity > 0 && (progress.pityCounters[r] || 0) + 1 >= cfg.hardPity) {
+        hitRarity = r; pityReason = 'Hard Pity'; break;
+      }
+    }
+    if (hitRarity === null) {
+      for (const r of enabled) {
+        const eff = getEffectiveRarityChance(banner, progress, r);
+        if (eff.zone === 'soft' && Math.random() * 100 < eff.chance) {
+          hitRarity = r; pityReason = 'Soft Pity'; break;
+        }
+      }
+    }
+    if (hitRarity === null) {
+      const totalRate = enabled.reduce((s, r) => s + Math.max(0, Number(banner.rarities[r].rate) || 0), 0);
+      if (totalRate <= 0) hitRarity = enabled[enabled.length - 1];
+      else {
+        let roll = Math.random() * totalRate;
+        for (const r of enabled) { roll -= Math.max(0, Number(banner.rarities[r].rate) || 0); if (roll <= 0) { hitRarity = r; break; } }
+        if (hitRarity === null) hitRarity = enabled[enabled.length - 1];
+      }
+    }
+
+    progress.totalPulls = (progress.totalPulls || 0) + 1;
+    for (const r of [1,2,3,4,5,6,7]) {
+      if (r === hitRarity) progress.pityCounters[r] = Math.max(0, Math.floor(Number(banner.rarities[r]?.startPity) || 0));
+      else if (banner.rarities[r]?.enabled) progress.pityCounters[r] = (progress.pityCounters[r] || 0) + 1;
+    }
+
+    const pool = banner.items.filter(it => Number(it.rarity) === hitRarity);
+    let picked = null, featTag = '';
+    if (pool.length) {
+      const f = banner.featured;
+      if (f && f.enabled && Number(f.targetRarity) === hitRarity) {
+        const fp = pool.filter(i => i.featured), sp = pool.filter(i => !i.featured);
+        if (fp.length && sp.length) {
+          if (progress.guaranteed) { picked = weightedPick(fp); progress.guaranteed = false; featTag = 'مضمون'; }
+          else if (Math.random() * 100 < Number(f.chance || 50)) { picked = weightedPick(fp); featTag = 'كسبت Rate-Up'; }
+          else { picked = weightedPick(sp); progress.guaranteed = true; featTag = 'خسرت Rate-Up'; }
+        }
+      }
+      if (!picked) picked = weightedPick(pool);
+    } else {
+      picked = { id: 'ph_' + hitRarity, name: `عنصر ${hitRarity}★`, emoji: '⭐', rarity: hitRarity };
+    }
+
+    const invKey = `${banner.id}::${picked.id}`;
+    if (!progress.inventory[invKey]) {
+      progress.inventory[invKey] = {
+        id: invKey, itemId: picked.id, bannerId: banner.id, bannerName: banner.name,
+        name: picked.name, emoji: picked.emoji || '🎁', rarity: hitRarity, count: 0, lastPull: progress.totalPulls
+      };
+    }
+    progress.inventory[invKey].count += 1;
+    progress.inventory[invKey].lastPull = progress.totalPulls;
+    progress.inventory[invKey].name = picked.name;
+    progress.inventory[invKey].emoji = picked.emoji || '🎁';
+    progress.inventory[invKey].rarity = hitRarity;
+
+    const record = {
+      pullNum: progress.totalPulls, itemId: picked.id, name: picked.name,
+      emoji: picked.emoji || '🎁', rarity: hitRarity, pityReason, featTag,
+      time: new Date().toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit', second:'2-digit' })
+    };
+    progress.history.unshift(record);
+    if (progress.history.length > 500) progress.history.length = 500;
+    return record;
+  }
+
+  // Wheel
+  function getWheelSlices(banner) {
+    const enabled = [1,2,3,4,5,6,7].filter(r => banner.rarities[r]?.enabled);
+    if (state.wheelShowItems && banner.items.length) {
+      const valid = banner.items.filter(i => enabled.includes(Number(i.rarity)));
+      if (valid.length) return valid.slice(0, 24).map(it => ({
+        id: it.id, label: it.name.length > 12 ? it.name.slice(0, 11) + '…' : it.name,
+        emoji: it.emoji || '🎁', rarity: Number(it.rarity), color: RARITY_COLORS[it.rarity] || '#64748b'
+      }));
+    }
+    return enabled.map(r => ({ id: 'r_'+r, label: `${r}★`, emoji: '⭐', rarity: r, color: RARITY_COLORS[r] }));
+  }
+
+  function drawWheel(angle = wheelAngle) {
+    const canvas = document.getElementById('wheelCanvas'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'), size = canvas.width, cx = size/2, cy = size/2, radius = size/2 - 14;
+    ctx.clearRect(0, 0, size, size);
+    const slices = getWheelSlices(getActiveBanner());
+    if (!slices.length) {
+      ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI*2); ctx.fillStyle = '#1e293b'; ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('فعّل ندرة واحدة على الأقل', cx, cy); return;
+    }
+    const arc = (Math.PI * 2) / slices.length;
+    ctx.beginPath(); ctx.arc(cx, cy, radius + 8, 0, Math.PI*2);
+    const rim = ctx.createLinearGradient(0, 0, size, size);
+    rim.addColorStop(0,'#475569'); rim.addColorStop(0.5,'#fbbf24'); rim.addColorStop(1,'#334155');
+    ctx.fillStyle = rim; ctx.fill();
+
+    slices.forEach((s, i) => {
+      const start = angle + i * arc, end = start + arc;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, start, end); ctx.closePath();
+      if (s.rarity === 7) {
+        const g = ctx.createRadialGradient(cx, cy, 20, cx, cy, radius);
+        g.addColorStop(0,'#0891b2'); g.addColorStop(0.55,'#c026d3'); g.addColorStop(1,'#fbbf24');
+        ctx.fillStyle = g;
+      } else ctx.fillStyle = s.color;
+      ctx.fill();
+      if (i % 2 === 1) { ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.fill(); }
+      ctx.strokeStyle = 'rgba(11,14,23,0.75)'; ctx.lineWidth = 2.5; ctx.stroke();
+
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc/2); ctx.textAlign = 'right';
+      ctx.fillStyle = (s.rarity <= 2 || s.rarity === 5) ? '#0f172a' : '#fff';
+      ctx.font = slices.length > 14 ? 'bold 14px sans-serif' : 'bold 16px sans-serif';
+      ctx.fillText(`${s.emoji} ${s.label}`, radius - 18, 5); ctx.restore();
+    });
+  }
+
+  function spinToResult(count) {
+    if (isSpinning) return;
+    const profile = getActiveProfile(), banner = getActiveBanner();
+    if (![1,2,3,4,5,6,7].some(r => banner.rarities[r]?.enabled)) {
+      toast('فعّل ندرة واحدة على الأقل في البانر!', 'err'); return;
+    }
+    const results = [];
+    for (let i = 0; i < count; i++) { const res = rollSingle(profile, banner); if (res) results.push(res); }
+    saveState();
+
+    const finish = () => {
+      isSpinning = false; setPullDisabled(false); renderAll();
+      showRevealModal(results, `نتيجة السحب في ${banner.name}`);
+      const maxR = Math.max(...results.map(x => x.rarity));
+      playRevealSound(maxR); if (maxR >= 5) launchConfetti(RARITY_COLORS[maxR] || '#fbbf24');
+    };
+    if (state.fastMode) { finish(); return; }
+
+    isSpinning = true; setPullDisabled(true);
+    const slices = getWheelSlices(banner), target = results[results.length - 1];
+    let idx = slices.findIndex(s => s.id === target.itemId);
+    if (idx === -1) idx = slices.findIndex(s => s.rarity === target.rarity);
+    if (idx === -1) idx = 0;
+
+    const arc = (Math.PI * 2) / slices.length;
+    const startAngle = wheelAngle;
+    let delta = ((-Math.PI/2 - (idx * arc + arc/2)) - startAngle) % (Math.PI * 2);
+    if (delta < 0) delta += Math.PI * 2;
+    const endAngle = startAngle + (count > 1 ? 4 : 6) * Math.PI * 2 + delta;
+    const duration = count > 1 ? 1400 : 2500, t0 = performance.now();
+    let lastIdx = -1;
+
+    function step(now) {
+      const p = Math.min(1, (now - t0) / duration);
+      wheelAngle = startAngle + (endAngle - startAngle) * (1 - Math.pow(1 - p, 4));
+      drawWheel(wheelAngle);
+      const cur = Math.floor(((-wheelAngle + Math.PI * 20) % (Math.PI * 2)) / arc);
+      if (cur !== lastIdx) { lastIdx = cur; playTick(500 + (1 - p) * 280); }
+      if (p < 1) requestAnimationFrame(step); else finish();
+    }
+    requestAnimationFrame(step);
+  }
+
+  function setPullDisabled(d) {
+    ['btnPull1','btnPull10','btnCenterSpin','btnAutoSummon'].forEach(id => document.getElementById(id).disabled = d);
+  }
+
+  function showRevealModal(results, titleText) {
+    const modal = document.getElementById('revealModal');
+    document.getElementById('revealTitle').textContent = titleText;
+    document.getElementById('revealSub').textContent =
+      results.length === 1 ? `السحبة #${results[0].pullNum}` : `السحبات #${results[0].pullNum} → #${results[results.length-1].pullNum} • محفوظة في البروفايل`;
+    const list = results.length <= 18 ? results : [results[results.length-1], ...results.slice(0,-1).sort((a,b)=>b.rarity-a.rarity).slice(0,17)];
+    document.getElementById('revealGrid').innerHTML = list.map((r, i) => {
+      const b = [];
+      if (r.pityReason === 'Hard Pity') b.push(`<span class="badge badge-hard">Hard Pity</span>`);
+      else if (r.pityReason === 'Soft Pity') b.push(`<span class="badge badge-soft">Soft Pity</span>`);
+      if (r.featTag) b.push(`<span class="badge badge-feat">${escapeHtml(r.featTag)}</span>`);
+      return `<div class="reveal-card ${r.rarity>=5?'high-tier':''}" style="--item-color:${RARITY_COLORS[r.rarity]};animation-delay:${Math.min(i,10)*35}ms">
+        <div class="reveal-emoji">${escapeHtml(r.emoji)}</div>
+        <div class="reveal-name">${escapeHtml(r.name)}</div>
+        <div class="reveal-stars c${r.rarity}">${'★'.repeat(r.rarity)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:3px;justify-content:center;">${b.join('')}</div>
+        <span class="muted" style="font-size:0.7rem;">#${r.pullNum}</span>
+      </div>`;
+    }).join('');
+    modal.classList.add('open');
+  }
+
+  // Renderers
+  function renderSelectors() {
+    document.getElementById('profileSelect').innerHTML = state.profiles.map(p =>
+      `<option value="${p.id}" ${p.id===state.activeProfileId?'selected':''}>${escapeHtml(p.name)} (${getProfileTotalPulls(p)} سحبة)</option>`
+    ).join('');
+    document.getElementById('bannerSelect').innerHTML = state.banners.map(b =>
+      `<option value="${b.id}" ${b.id===state.activeBannerId?'selected':''}>${escapeHtml(b.name)}</option>`
+    ).join('');
+    document.getElementById('btnMute').textContent = state.muted ? '🔇 مكتوم' : '🔊 الصوت';
+    document.getElementById('chkFastMode').checked = !!state.fastMode;
+    document.getElementById('chkWheelShowItems').checked = state.wheelShowItems !== false;
+    const ap = document.getElementById('chkAutoPity'); if (ap) ap.checked = state.autoPity !== false;
+  }
+
+  function renderWheelSidebar() {
+    const profile = getActiveProfile(), banner = getActiveBanner(), progress = getProgress(profile, banner);
+    const enabledCount = [1,2,3,4,5,6,7].filter(r => banner.rarities[r]?.enabled).length;
+    document.getElementById('quickStats').innerHTML = `
+      <div class="stat-box"><div class="val">${progress.totalPulls || 0}</div><div class="lbl">سحبات البانر</div></div>
+      <div class="stat-box"><div class="val">${getProfileTotalPulls(profile)}</div><div class="lbl">إجمالي البروفايل</div></div>
+      <div class="stat-box"><div class="val">${enabledCount}</div><div class="lbl">ندرات مفعّلة</div></div>
+    `;
+
+    const pw = document.getElementById('quickRarityPills');
+    pw.innerHTML = [1,2,3,4,5,6,7].map(r => {
+      const on = !!banner.rarities[r]?.enabled;
+      return `<button type="button" class="rarity-pill ${on?'on':''}" data-qr="${r}" style="--pill-color:${RARITY_COLORS[r]}">${on?'✓':'✕'} ${r}★</button>`;
+    }).join('');
+    pw.querySelectorAll('button[data-qr]').forEach(btn => btn.addEventListener('click', () => {
+      const r = Number(btn.dataset.qr);
+      banner.rarities[r].enabled = !banner.rarities[r].enabled;
+      saveState(); renderAll();
+    }));
+
+    const list = document.getElementById('livePityList');
+    const enabled = [7,6,5,4,3,2,1].filter(r => banner.rarities[r]?.enabled);
+    if (!enabled.length) list.innerHTML = `<div class="empty-state">لا توجد ندرات مفعلة في البانر.</div>`;
+    else list.innerHTML = enabled.map(r => {
+      const cfg = banner.rarities[r], cur = progress.pityCounters[r] || 0;
+      const eff = getEffectiveRarityChance(banner, progress, r);
+      const pct = cfg.hardPity > 0 ? Math.min(100, (cur / cfg.hardPity) * 100) : 0;
+      const softPct = (cfg.hardPity > 0 && cfg.softPity > 0) ? Math.min(100, (cfg.softPity / cfg.hardPity) * 100) : null;
+      const zb = eff.zone==='hard' ? `<span class="badge badge-hard">Hard Pity!</span>` : eff.zone==='soft' ? `<span class="badge badge-soft">Soft Pity 🔥</span>` : `<span class="badge">عادي</span>`;
+      return `<div class="pity-item">
+        <div class="pity-head">
+          <strong class="c${r}">${'★'.repeat(r)} (${r}★)</strong>
+          <div style="display:flex;align-items:center;gap:6px;">${zb}<span style="font-weight:700;">${eff.chance.toFixed(2)}%</span></div>
+        </div>
+        ${cfg.hardPity > 0 ? `<div class="pity-bar-bg">
+          <div class="pity-bar-fill ${r===7?'bg7':''}" style="width:${pct}%;background:${RARITY_COLORS[r]};"></div>
+          ${softPct!==null?`<div class="pity-soft-marker" style="inset-inline-start:${softPct}%;"></div>`:''}
+        </div>` : ''}
+        <div class="pity-meta">
+          <span style="display:inline-flex;align-items:center;gap:5px;">
+            العداد: <input type="number" min="0" class="pity-edit-input" data-pr="${r}" value="${cur}"> ${cfg.hardPity>0?`<strong>/ ${cfg.hardPity}</strong>`:''}
+          </span>
+          <span>${cfg.softPity>0?`Soft: ${cfg.softPity} (+${cfg.softStep}%/سحبة)`:'بدون Soft Pity'}</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    list.querySelectorAll('.pity-edit-input').forEach(inp => inp.addEventListener('change', () => {
+      const r = Number(inp.dataset.pr), val = Math.max(0, Math.floor(Number(inp.value) || 0));
+      progress.pityCounters[r] = val; saveState(); renderWheelSidebar(); toast(`تم تعديل عداد ${r}★ إلى ${val}`);
+    }));
+
+    const fw = document.getElementById('featStatusWrap'), f = banner.featured;
+    fw.innerHTML = (f && f.enabled) ? `<div class="pity-item" style="border-color:rgba(236,72,153,0.4);">
+      <div class="pity-head" style="margin:0;">
+        <span>🎯 Rate-Up <strong class="c${f.targetRarity}">${f.targetRarity}★</strong> (${f.chance}%)</span>
+        <span class="badge ${progress.guaranteed?'badge-feat':'badge-ok'}">${progress.guaranteed?'مضمون 100%!':`${f.chance}% / ${100-f.chance}%`}</span>
+      </div></div>` : '';
+  }
+
+  function renderAutoTargetSelect() {
+    const banner = getActiveBanner(), sel = document.getElementById('autoTargetSelect'), prev = sel.value;
+    const enabled = [7,6,5,4,3,2,1].filter(r => banner.rarities[r]?.enabled);
+    let html = `<optgroup label="حسب الندرة">` + enabled.map(r => `<option value="rarity:${r}">أي عنصر ${r}★ أو أعلى</option>`).join('') + `</optgroup>`;
+    const valid = banner.items.filter(it => enabled.includes(Number(it.rarity)));
+    if (valid.length) html += `<optgroup label="عنصر محدد">` + valid.sort((a,b)=>b.rarity-a.rarity).map(it => `<option value="item:${it.id}">${escapeHtml(it.emoji||'🎁')} ${escapeHtml(it.name)} (${it.rarity}★)</option>`).join('') + `</optgroup>`;
+    sel.innerHTML = html;
+    if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
+
+  function renderRatesConfig() {
+    const banner = getActiveBanner(), list = document.getElementById('rarityConfigList');
+    const sumBanner = document.getElementById('rateSumBanner');
+    const calcSum = () => [1,2,3,4,5,6,7].filter(k => banner.rarities[k]?.enabled).reduce((a,k)=>a+(Number(banner.rarities[k].rate)||0),0);
+    const updateBanner = () => {
+      const s = calcSum(), ok = Math.abs(s - 100) < 0.01;
+      sumBanner.className = `sum-banner ${ok?'':'warn'}`;
+      sumBanner.innerHTML = `<span>مجموع النسب المفعّلة: <strong>${s.toFixed(2)}%</strong></span><span>${ok?'✅ مضبوط على 100%':'⚠️ التطبيق بيوزنها تلقائي'}</span>`;
+    };
+    updateBanner();
+
+    list.innerHTML = [1,2,3,4,5,6,7].map(r => {
+      const c = banner.rarities[r];
+      return `<div class="rarity-row ${c.enabled?'':'disabled'}" data-r="${r}">
+        <div class="rarity-head"><input type="checkbox" class="cfg-en" ${c.enabled?'checked':''} style="width:16px;height:16px;accent-color:${RARITY_COLORS[r]}"><span class="star-tag c${r}">${r}★</span></div>
+        <div><label class="field-label">النسبة %</label><input class="input cfg-rate" type="number" step="0.01" min="0" max="100" value="${c.rate}"></div>
+        <div><label class="field-label">Hard Pity</label><input class="input cfg-hard" type="number" min="0" value="${c.hardPity}"></div>
+        <div><label class="field-label">Soft Pity</label><input class="input cfg-soft" type="number" min="0" value="${c.softPity}"></div>
+        <div><label class="field-label">زيادة Soft %</label><input class="input cfg-step" type="number" step="0.1" min="0" max="100" value="${c.softStep}"></div>
+        <div><label class="field-label">يبدأ من</label><input class="input cfg-start" type="number" min="0" value="${c.startPity||0}"></div>
+      </div>`;
+    }).join('');
+
+    list.querySelectorAll('.rarity-row').forEach(row => {
+      const r = Number(row.dataset.r);
+      row.querySelectorAll('input').forEach(inp => inp.addEventListener('change', e => {
+        const rateVal = Math.max(0, Number(row.querySelector('.cfg-rate').value) || 0);
+        let hardVal = Math.max(0, Math.floor(Number(row.querySelector('.cfg-hard').value) || 0));
+        let softVal = Math.max(0, Math.floor(Number(row.querySelector('.cfg-soft').value) || 0));
+        let stepVal = Math.max(0, Number(row.querySelector('.cfg-step').value) || 0);
+        const startVal = Math.max(0, Math.floor(Number(row.querySelector('.cfg-start').value) || 0));
+        if (e.target.classList.contains('cfg-rate') && state.autoPity !== false) {
+          const auto = calcAutoPity(rateVal);
+          hardVal = auto.hardPity; softVal = auto.softPity; stepVal = auto.softStep;
+          row.querySelector('.cfg-hard').value = hardVal;
+          row.querySelector('.cfg-soft').value = softVal;
+          row.querySelector('.cfg-step').value = stepVal;
+        }
+        banner.rarities[r] = { enabled: row.querySelector('.cfg-en').checked, rate: rateVal, hardPity: hardVal, softPity: softVal, softStep: stepVal, startPity: startVal };
+        row.classList.toggle('disabled', !banner.rarities[r].enabled);
+        saveState(); updateBanner(); renderWheelSidebar(); renderAutoTargetSelect(); drawWheel();
+      }));
+    });
+
+    const f = banner.featured || (banner.featured = { enabled:false, targetRarity:5, chance:50 });
+    const fb = document.getElementById('featuredConfigBox');
+    fb.innerHTML = `
+      <div><label class="switch-label"><input type="checkbox" id="featEnabled" ${f.enabled?'checked':''}> <strong>نظام Rate-Up / 50-50</strong></label></div>
+      <div><label class="field-label">الندرة المستهدفة</label><select class="select" id="featRarity">${[7,6,5,4,3,2,1].map(r=>`<option value="${r}" ${Number(f.targetRarity)===r?'selected':''}>${r}★</option>`).join('')}</select></div>
+      <div><label class="field-label">نسبة الفوز %</label><input class="input" id="featChance" type="number" min="1" max="100" value="${f.chance}"></div>
+    `;
+    fb.querySelectorAll('input,select').forEach(el => el.addEventListener('change', () => {
+      banner.featured = { enabled: document.getElementById('featEnabled').checked, targetRarity: Number(document.getElementById('featRarity').value), chance: Math.min(100, Math.max(1, Number(document.getElementById('featChance').value)||50)) };
+      saveState(); renderWheelSidebar();
+    }));
+  }
+
+  function renderInventoryTab() {
+    const profile = getActiveProfile(), banner = getActiveBanner();
+    const scope = document.getElementById('invScope').value || 'all';
+    const sources = scope === 'current' ? [getProgress(profile, banner)] : Object.values(profile.bannerProgress || {});
+    const entries = sources.flatMap(pr => Object.values(pr.inventory || {}));
+    const totalOwned = entries.reduce((s, x) => s + (x.count || 0), 0);
+    const highOwned = entries.filter(x => x.rarity >= 5).reduce((s, x) => s + (x.count || 0), 0);
+
+    document.getElementById('invStatsGrid').innerHTML = `
+      <div class="stat-box"><div class="val">${totalOwned}</div><div class="lbl">إجمالي القطع</div></div>
+      <div class="stat-box"><div class="val">${entries.length}</div><div class="lbl">عناصر مختلفة</div></div>
+      <div class="stat-box"><div class="val" style="color:#fbbf24;">${highOwned}</div><div class="lbl">قطع 5★-7★</div></div>
+    `;
+
+    const filtSel = document.getElementById('invFilterRarity'), curFilt = filtSel.value || 'all';
+    filtSel.innerHTML = `<option value="all">كل الندرات</option>` + [7,6,5,4,3,2,1].map(r => `<option value="${r}" ${String(r)===curFilt?'selected':''}>${r}★</option>`).join('');
+    const q = (document.getElementById('invSearch').value || '').trim().toLowerCase();
+    const sortBy = document.getElementById('invSort').value || 'rarity';
+
+    const list = entries.filter(it => (curFilt==='all' || Number(it.rarity)===Number(curFilt)) && (!q || it.name.toLowerCase().includes(q)))
+      .sort((a,b) => sortBy==='count' ? b.count-a.count : sortBy==='recent' ? (b.lastPull||0)-(a.lastPull||0) : (b.rarity-a.rarity)||(b.count-a.count));
+
+    const grid = document.getElementById('invGrid');
+    if (!list.length) grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">مفيش عناصر في المخزون بعد. اعمل Summon وهتتحفظ في البروفايل ده!</div>`;
+    else grid.innerHTML = list.map(it => `<div class="item-card" style="--item-color:${RARITY_COLORS[it.rarity]||'#94a3b8'}">
+      <div class="item-card-top">
+        <div class="item-emoji">${escapeHtml(it.emoji||'🎁')}</div>
+        <div style="min-width:0;flex:1;"><div class="item-name">${escapeHtml(it.name)}</div><div class="c${it.rarity}" style="font-size:0.74rem;">${'★'.repeat(it.rarity)}</div></div>
+        <span class="badge badge-ok" style="font-size:0.84rem;">×${it.count}</span>
+      </div>
+      <div class="muted" style="font-size:0.71rem;">${escapeHtml(it.bannerName||'')} • آخر حصول #${it.lastPull||0}</div>
+    </div>`).join('');
+  }
+
+  function renderItemsTab() {
+    const banner = getActiveBanner();
+    const selR = document.getElementById('itemRarity'), curVal = selR.value || '5';
+    selR.innerHTML = [7,6,5,4,3,2,1].map(r => `<option value="${r}" ${String(r)===curVal?'selected':''}>${r}★</option>`).join('');
+    const filt = document.getElementById('itemFilterRarity'), curFilt = filt.value || 'all';
+    filt.innerHTML = `<option value="all">كل الندرات</option>` + [7,6,5,4,3,2,1].map(r => `<option value="${r}" ${String(r)===curFilt?'selected':''}>${r}★</option>`).join('');
+    const q = (document.getElementById('itemSearch').value || '').trim().toLowerCase();
+    const list = banner.items.filter(it => (curFilt==='all' || Number(it.rarity)===Number(curFilt)) && (!q || it.name.toLowerCase().includes(q))).sort((a,b)=>b.rarity-a.rarity);
+    document.getElementById('itemCountBadge').textContent = `${banner.items.length} عنصر`;
+
+    const grid = document.getElementById('itemsGrid');
+    if (!list.length) { grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">مفيش عناصر مطابقة.</div>`; return; }
+    grid.innerHTML = list.map(it => `<div class="item-card" style="--item-color:${RARITY_COLORS[it.rarity]}">
+      <div class="item-card-top">
+        <div class="item-emoji">${escapeHtml(it.emoji||'🎁')}</div>
+        <div style="min-width:0;flex:1;"><div class="item-name">${escapeHtml(it.name)}</div><div class="c${it.rarity}" style="font-size:0.74rem;">${'★'.repeat(it.rarity)}</div></div>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="badge">وزن: ${it.weight||1}</span>${it.featured?`<span class="badge badge-feat">مميز</span>`:''}</div>
+      <div class="item-actions">
+        <button class="btn btn-sm" data-act="tf" data-id="${it.id}">${it.featured?'إلغاء التمييز':'⭐ تمييز'}</button>
+        <button class="btn btn-danger btn-sm" data-act="del" data-id="${it.id}">🗑️</button>
+      </div>
+    </div>`).join('');
+    grid.querySelectorAll('button[data-act]').forEach(btn => btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      if (btn.dataset.act === 'del') { banner.items = banner.items.filter(x => x.id !== id); saveState(); renderAll(); }
+      else { const it = banner.items.find(x => x.id === id); if (it) { it.featured = !it.featured; saveState(); renderItemsTab(); } }
+    }));
+  }
+
+  function renderHistoryTab() {
+    const profile = getActiveProfile(), banner = getActiveBanner(), pr = getProgress(profile, banner);
+    const h = pr.history || [], counts = {1:0,2:0,3:0,4:0,5:0,6:0,7:0};
+    h.forEach(x => counts[x.rarity] = (counts[x.rarity]||0) + 1);
+    document.getElementById('historyStatsGrid').innerHTML = `
+      <div class="stat-box"><div class="val">${pr.totalPulls||0}</div><div class="lbl">سحبات البانر</div></div>
+      <div class="stat-box"><div class="val">${h.length}</div><div class="lbl">مسجل بالسجل</div></div>
+      <div class="stat-box"><div class="val" style="color:#fbbf24;">${counts[5]+counts[6]+counts[7]}</div><div class="lbl">جوائز 5★-7★</div></div>
+    `;
+    document.getElementById('rarityStatsBody').innerHTML = [7,6,5,4,3,2,1].filter(r => banner.rarities[r]?.enabled || counts[r]>0).map(r => `
+      <tr><td><strong class="c${r}">${'★'.repeat(r)}</strong></td><td>${counts[r]}</td>
+      <td>${h.length?((counts[r]/h.length)*100).toFixed(2)+'%':'0%'}</td>
+      <td>${banner.rarities[r]?.enabled?Number(banner.rarities[r].rate).toFixed(2)+'%':'معطّل'}</td></tr>
+    `).join('');
+
+    const filt = document.getElementById('historyFilterRarity'), cf = filt.value || 'all';
+    filt.innerHTML = `<option value="all">كل الندرات</option>` + [7,6,5,4,3,2,1].map(r=>`<option value="${r}" ${String(r)===cf?'selected':''}>${r}★</option>`).join('');
+    const rows = h.filter(x => cf==='all' || Number(x.rarity)===Number(cf));
+    document.getElementById('historyBody').innerHTML = rows.length ? rows.slice(0,150).map(x => `
+      <tr><td>#${x.pullNum}</td><td>${escapeHtml(x.emoji)} ${escapeHtml(x.name)}</td>
+      <td class="c${x.rarity}">${'★'.repeat(x.rarity)}</td>
+      <td>${x.pityReason==='Hard Pity'?'<span class="badge badge-hard">Hard Pity</span>':x.pityReason==='Soft Pity'?'<span class="badge badge-soft">Soft Pity</span>':'<span class="badge">عادي</span>'} ${x.featTag?`<span class="badge badge-feat">${escapeHtml(x.featTag)}</span>`:''}</td>
+      <td class="muted">${escapeHtml(x.time||'')}</td></tr>
+    `).join('') : `<tr><td colspan="5" class="empty-state">مفيش سحبات مسجلة لهذا البروفايل في البانر ده.</td></tr>`;
+  }
+
+  function renderAll() {
+    renderSelectors(); renderWheelSidebar(); renderAutoTargetSelect(); drawWheel();
+    renderRatesConfig(); renderInventoryTab(); renderItemsTab(); renderHistoryTab();
+  }
+
+  // Events
+  document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active'); document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    if (tab.dataset.tab === 'wheel') drawWheel();
+  }));
+
+  document.getElementById('profileSelect').addEventListener('change', e => { state.activeProfileId = e.target.value; saveState(); renderAll(); });
+  document.getElementById('bannerSelect').addEventListener('change', e => { state.activeBannerId = e.target.value; saveState(); renderAll(); });
+
+  // Profile CRUD
+  document.getElementById('btnNewProfile').addEventListener('click', () => openDialog({
+    title: 'بروفايل حفظ جديد', desc: 'ملف مستقل يحفظ سحباتك ومخزونك وإنجازاتك عبر كل البانرات.',
+    bodyHtml: `<input class="input" id="inpProfName" placeholder="مثال: حساب التجربة 2">`, okText: 'إنشاء',
+    onConfirm: () => {
+      const name = document.getElementById('inpProfName').value.trim(); if (!name) return false;
+      const p = createDefaultProfile(name); state.profiles.push(p); state.activeProfileId = p.id;
+      saveState(); renderAll(); toast(`تم إنشاء البروفايل "${name}"`);
+    }
+  }));
+  document.getElementById('btnRenameProfile').addEventListener('click', () => {
+    const p = getActiveProfile();
+    openDialog({ title: 'تعديل اسم البروفايل', bodyHtml: `<input class="input" id="inpEditP" value="${escapeHtml(p.name)}">`, okText: 'حفظ',
+      onConfirm: () => { const n = document.getElementById('inpEditP').value.trim(); if (!n) return false; p.name = n; saveState(); renderSelectors(); }
+    });
+  });
+  document.getElementById('btnDelProfile').addEventListener('click', () => {
+    if (state.profiles.length <= 1) { toast('لازم يفضل بروفايل واحد على الأقل', 'err'); return; }
+    const p = getActiveProfile();
+    openDialog({ title: 'حذف البروفايل؟', desc: `سيتم حذف "${p.name}" بكل سحباته ومخزونه.`, okText: 'حذف', okClass: 'btn-danger',
+      onConfirm: () => { state.profiles = state.profiles.filter(x => x.id !== p.id); state.activeProfileId = state.profiles[0].id; saveState(); renderAll(); }
+    });
+  });
+
+  // Banner CRUD
+  document.getElementById('btnNewBanner').addEventListener('click', () => openDialog({
+    title: 'بانر / عجلة جاتشا جديدة', desc: 'كل بروفايل هيحفظ تقدمه الخاص جوه البانر ده.',
+    bodyHtml: `<input class="input" id="inpBanName" placeholder="مثال: بانر شخصيات خاص">`, okText: 'إنشاء',
+    onConfirm: () => {
+      const name = document.getElementById('inpBanName').value.trim(); if (!name) return false;
+      const b = createDefaultBanner(name); state.banners.push(b); state.activeBannerId = b.id;
+      saveState(); renderAll(); toast(`تم إنشاء البانر "${name}"`);
+    }
+  }));
+  document.getElementById('btnRenameBanner').addEventListener('click', () => {
+    const b = getActiveBanner();
+    openDialog({ title: 'تعديل اسم البانر', bodyHtml: `<input class="input" id="inpEditB" value="${escapeHtml(b.name)}">`, okText: 'حفظ',
+      onConfirm: () => { const n = document.getElementById('inpEditB').value.trim(); if (!n) return false; b.name = n; saveState(); renderAll(); }
+    });
+  });
+  document.getElementById('btnDupBanner').addEventListener('click', () => {
+    const b = getActiveBanner(), copy = JSON.parse(JSON.stringify(b));
+    copy.id = uid(); copy.name = b.name + ' (نسخة)'; state.banners.push(copy); state.activeBannerId = copy.id;
+    saveState(); renderAll(); toast('تم نسخ البانر');
+  });
+  document.getElementById('btnDelBanner').addEventListener('click', () => {
+    if (state.banners.length <= 1) { toast('لازم يفضل بانر واحد على الأقل', 'err'); return; }
+    const b = getActiveBanner();
+    openDialog({ title: 'حذف البانر؟', desc: `سيتم حذف البانر "${b.name}".`, okText: 'حذف', okClass: 'btn-danger',
+      onConfirm: () => { state.banners = state.banners.filter(x => x.id !== b.id); state.activeBannerId = state.banners[0].id; saveState(); renderAll(); }
+    });
+  });
+
+  document.getElementById('btnMute').addEventListener('click', () => { state.muted = !state.muted; saveState(); renderSelectors(); });
+  document.getElementById('chkFastMode').addEventListener('change', e => { state.fastMode = e.target.checked; saveState(); });
+  document.getElementById('chkWheelShowItems').addEventListener('change', e => { state.wheelShowItems = e.target.checked; saveState(); drawWheel(); });
+  document.getElementById('chkAutoPity').addEventListener('change', e => { state.autoPity = e.target.checked; saveState(); });
+
+  document.getElementById('btnPull1').addEventListener('click', () => spinToResult(1));
+  document.getElementById('btnCenterSpin').addEventListener('click', () => spinToResult(1));
+  document.getElementById('btnPull10').addEventListener('click', () => spinToResult(10));
+  document.getElementById('btnRevealClose').addEventListener('click', () => document.getElementById('revealModal').classList.remove('open'));
+  document.getElementById('btnRevealAgain1').addEventListener('click', () => { document.getElementById('revealModal').classList.remove('open'); spinToResult(1); });
+  document.getElementById('btnRevealAgain10').addEventListener('click', () => { document.getElementById('revealModal').classList.remove('open'); spinToResult(10); });
+
+  document.getElementById('btnAutoSummon').addEventListener('click', () => {
+    if (isSpinning) return;
+    const profile = getActiveProfile(), banner = getActiveBanner();
+    const targetVal = document.getElementById('autoTargetSelect').value; if (!targetVal) return;
+    const maxPulls = Math.min(5000, Math.max(1, Math.floor(Number(document.getElementById('autoMaxPulls').value) || 500)));
+    const [kind, val] = targetVal.split(':'), results = []; let found = false;
+    for (let i = 0; i < maxPulls; i++) {
+      const r = rollSingle(profile, banner); if (!r) break; results.push(r);
+      if (kind === 'rarity' && r.rarity >= Number(val)) { found = true; break; }
+      if (kind === 'item' && r.itemId === val) { found = true; break; }
+    }
+    if (!results.length) return;
+    saveState(); renderAll();
+    const maxR = Math.max(...results.map(x => x.rarity));
+    playRevealSound(maxR); if (found || maxR >= 5) launchConfetti(RARITY_COLORS[maxR] || '#fbbf24');
+    showRevealModal(results, found ? `🎯 وصلت للهدف بعد ${results.length} سحبة!` : `⏸️ انتهى الحد الأقصى (${results.length} سحبة)`);
+  });
+
+  document.getElementById('btnResetPity').addEventListener('click', () => {
+    const pr = getProgress(getActiveProfile(), getActiveBanner()), b = getActiveBanner();
+    openDialog({ title: 'تصفير عداد هذا البانر؟', desc: 'هيرجع كل عداد لقيمة البداية (Start Pity) لهذا البروفايل فقط.', okText: 'تصفير', okClass: 'btn-danger',
+      onConfirm: () => {
+        [1,2,3,4,5,6,7].forEach(r => pr.pityCounters[r] = Number(b.rarities[r]?.startPity) || 0);
+        pr.guaranteed = false; saveState(); renderWheelSidebar(); toast('تم تصفير عداد البانر');
+      }
+    });
+  });
+
+  document.getElementById('btnRecalcPity').addEventListener('click', () => {
+    const b = getActiveBanner();
+    [1,2,3,4,5,6,7].forEach(r => {
+      if (b.rarities[r]?.enabled) { const a = calcAutoPity(b.rarities[r].rate); b.rarities[r].hardPity = a.hardPity; b.rarities[r].softPity = a.softPity; b.rarities[r].softStep = a.softStep; }
+    });
+    saveState(); renderAll(); toast('تم إعادة حساب Pity');
+  });
+
+  document.getElementById('btnNormalize').addEventListener('click', () => {
+    const b = getActiveBanner(), en = [1,2,3,4,5,6,7].filter(r => b.rarities[r]?.enabled);
+    const s = en.reduce((a,r)=>a+(Number(b.rarities[r].rate)||0),0); if (s<=0) return;
+    en.forEach(r => b.rarities[r].rate = Number(((Number(b.rarities[r].rate)/s)*100).toFixed(2)));
+    saveState(); renderAll(); toast('تم ضبط المجموع على 100%');
+  });
+
+  document.getElementById('btnPresetGenshin').addEventListener('click', () => {
+    getActiveBanner().rarities = makeRarityDefaults({
+      1:{enabled:false,rate:0}, 2:{enabled:false,rate:0},
+      3:{enabled:true,rate:94.3,hardPity:0,softPity:0,softStep:0},
+      4:{enabled:true,rate:5.1,hardPity:10,softPity:9,softStep:50},
+      5:{enabled:true,rate:0.6,hardPity:90,softPity:74,softStep:6},
+      6:{enabled:false,rate:0}, 7:{enabled:false,rate:0}
+    });
+    saveState(); renderAll(); toast('تم تطبيق قالب Genshin');
+  });
+
+  document.getElementById('btnPreset7Star').addEventListener('click', () => {
+    getActiveBanner().rarities = makeRarityDefaults({
+      1:{enabled:true,rate:30,hardPity:0,softPity:0,softStep:0},
+      2:{enabled:true,rate:25,hardPity:0,softPity:0,softStep:0},
+      3:{enabled:true,rate:20,hardPity:0,softPity:0,softStep:0},
+      4:{enabled:true,rate:15,hardPity:10,softPity:8,softStep:20},
+      5:{enabled:true,rate:7,hardPity:40,softPity:30,softStep:8},
+      6:{enabled:true,rate:2.5,hardPity:70,softPity:55,softStep:6},
+      7:{enabled:true,rate:0.5,hardPity:120,softPity:95,softStep:5}
+    });
+    saveState(); renderAll(); toast('تم تطبيق قالب 7 نجوم');
+  });
+
+  document.getElementById('addItemForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const b = getActiveBanner(), name = document.getElementById('itemName').value.trim(); if (!name) return;
+    b.items.push({ id: uid(), name, emoji: document.getElementById('itemEmoji').value.trim()||'🎁', rarity: Number(document.getElementById('itemRarity').value), weight: Math.max(0.1, Number(document.getElementById('itemWeight').value)||1), featured: document.getElementById('itemFeatured').checked });
+    document.getElementById('itemName').value = ''; document.getElementById('itemFeatured').checked = false;
+    saveState(); renderAll(); toast(`تمت إضافة "${name}" للبانر`);
+  });
+
+  ['itemSearch','itemFilterRarity'].forEach(id => document.getElementById(id).addEventListener('input', renderItemsTab));
+  ['invSearch','invFilterRarity','invSort','invScope'].forEach(id => document.getElementById(id).addEventListener('change', renderInventoryTab));
+  document.getElementById('invSearch').addEventListener('input', renderInventoryTab);
+  document.getElementById('historyFilterRarity').addEventListener('change', renderHistoryTab);
+
+  document.getElementById('btnClearInventory').addEventListener('click', () => {
+    const profile = getActiveProfile(), banner = getActiveBanner(), scope = document.getElementById('invScope').value;
+    openDialog({ title: 'تفريغ المخزون؟', desc: scope==='current'?'سيتم تفريغ مخزون البانر الحالي فقط.':'سيتم تفريغ مخزون البروفايل بالكامل.', okText: 'تفريغ', okClass: 'btn-danger',
+      onConfirm: () => {
+        if (scope === 'current') getProgress(profile, banner).inventory = {};
+        else Object.values(profile.bannerProgress || {}).forEach(pr => pr.inventory = {});
+        saveState(); renderInventoryTab(); toast('تم تفريغ المخزون');
+      }
+    });
+  });
+
+  document.getElementById('btnClearHistory').addEventListener('click', () => {
+    const pr = getProgress(getActiveProfile(), getActiveBanner());
+    openDialog({ title: 'مسح سجل هذا البانر؟', desc: 'سيتم مسح سجل السحبات لهذا البروفايل في البانر الحالي.', okText: 'مسح', okClass: 'btn-danger',
+      onConfirm: () => { pr.history = []; pr.totalPulls = 0; saveState(); renderAll(); toast('تم مسح السجل'); }
+    });
+  });
+
+  document.getElementById('btnExport').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = `gacha-studio-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000); toast('تم تصدير النسخة الاحتياطية');
+  });
+  document.getElementById('btnImport').addEventListener('click', () => document.getElementById('importFileInput').click());
+  document.getElementById('importFileInput').addEventListener('change', e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const p = JSON.parse(String(r.result));
+        if (!p || !Array.isArray(p.profiles) || !Array.isArray(p.banners)) throw new Error();
+        state = p; saveState(); renderAll(); toast('تم الاستيراد بنجاح!');
+      } catch (err) { toast('ملف غير صالح', 'err'); }
+      e.target.value = '';
+    };
+    r.readAsText(f);
+  });
+
+  renderAll();
+})();
+</script>
+
+<!-- ===== إعدادات الحفظ السحابي الخاص (Firebase) — اختياري عند الرفع على Netlify ===== -->
+<script>
+  window.GACHA_FIREBASE_CONFIG = {
+    apiKey: "PASTE_API_KEY",
+    authDomain: "PASTE_PROJECT.firebaseapp.com",
+    projectId: "PASTE_PROJECT_ID",
+    storageBucket: "PASTE_PROJECT.appspot.com",
+    messagingSenderId: "PASTE_SENDER_ID",
+    appId: "PASTE_APP_ID"
+  };
+  window.GACHA_ALLOWED_EMAIL = "";
+</script>
+<script type="module">
+  const cfg = window.GACHA_FIREBASE_CONFIG || {};
+  const isConfigured = cfg.apiKey && !String(cfg.apiKey).startsWith("PASTE_");
+  if (isConfigured) {
+    try {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+      const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+      const { getFirestore, doc, getDoc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+      const app = initializeApp(cfg), auth = getAuth(app), db = getFirestore(app);
+      const badge = document.getElementById("cloudBadge"), authOverlay = document.getElementById("authOverlay");
+      const btnLogout = document.getElementById("btnLogout"), authErr = document.getElementById("authErr");
+      const allowed = (window.GACHA_ALLOWED_EMAIL || "").trim().toLowerCase();
+      let currentUser = null, syncTimer = null;
+      const setBadge = (c, t) => { badge.className = "cloud-pill " + c; badge.textContent = t; };
+      const origSet = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(k, v) {
+        origSet.call(this, k, v);
+        if (k === "gacha_studio_v2" && currentUser) {
+          setBadge("syncing", "⏳ جاري الحفظ...");
+          clearTimeout(syncTimer);
+          syncTimer = setTimeout(async () => {
+            try { await setDoc(doc(db, "gacha_users", currentUser.uid), { payload: v, updatedAt: new Date().toISOString() }); setBadge("", "☁️ محفوظ سحابيًا"); }
+            catch (e) { setBadge("local", "⚠️ فشل الحفظ"); }
+          }, 600);
+        }
+      };
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) { currentUser = null; btnLogout.style.display = "none"; authOverlay.classList.remove("hidden"); setBadge("local", "🔒 غير مسجل"); return; }
+        if (allowed && (user.email || "").toLowerCase() !== allowed) { authErr.textContent = "الموقع خاص بصاحبه فقط."; await signOut(auth); return; }
+        currentUser = user; btnLogout.style.display = "inline-flex"; authOverlay.classList.add("hidden");
+        setBadge("syncing", "⏳ مزامنة...");
+        try {
+          const snap = await getDoc(doc(db, "gacha_users", user.uid));
+          if (snap.exists() && snap.data().payload && localStorage.getItem("gacha_studio_v2") !== snap.data().payload) {
+            origSet.call(localStorage, "gacha_studio_v2", snap.data().payload); location.reload(); return;
+          }
+          setBadge("", "☁️ محفوظ سحابيًا");
+        } catch (e) { setBadge("local", "⚠️ تعذر التحميل"); }
+      });
+      document.getElementById("authForm").addEventListener("submit", async e => {
+        e.preventDefault(); authErr.textContent = "";
+        try { await signInWithEmailAndPassword(auth, document.getElementById("authEmail").value.trim(), document.getElementById("authPass").value); }
+        catch (err) { authErr.textContent = "تأكد من الإيميل وكلمة المرور."; }
+      });
+      document.getElementById("btnAuthSignup").addEventListener("click", async () => {
+        authErr.textContent = "";
+        const em = document.getElementById("authEmail").value.trim(), pw = document.getElementById("authPass").value;
+        if (allowed && em.toLowerCase() !== allowed) { authErr.textContent = "التسجيل مقفول."; return; }
+        try { await createUserWithEmailAndPassword(auth, em, pw); }
+        catch (err) { authErr.textContent = "تعذر إنشاء الحساب."; }
+      });
+      btnLogout.addEventListener("click", () => signOut(auth));
+    } catch (e) {}
+  }
+</script>
+</body>
+</html>
